@@ -22,13 +22,12 @@ The page alternates between **nocturnal snowy exterior chapters** (`#0C1A16` / `
 | **Act VI**   | Winter Table & North Pole Post | Staggered CC0 photography triptych followed by an interactive cotton-paper postcard studio. Choose from three bespoke engraved SVG postage stamps (_Polar Star_, _Alpine Stag_, _Spruce Bough_), compose a message, and press **Seal & Postmark** to trigger an oxblood wax-seal drop, `DrawSVGPlugin` emblem trace, stardust burst, celesta arpeggio, and a shareable `#card=<base64url>` link. |
 | **Act VII**  | Solstice Colophon              | Closing _Cul-de-lampe_ tailpiece, solstice coordinates (`66°33′N · 25°50′E`), expandable archival provenance ledger, and a smooth **Return to First Snow** action.                                                                                                                                                                                                                               |
 
-### Procedural Web Audio Soundscape
+### Audio & Interactive Chimes
 
-Muted by default and initialized strictly on user interaction (zero external MP3/OGG files):
+Muted by default and initialized strictly on user interaction (bundled locally in `public/assets/audio/silent-night.mp3`):
 
-- **Alpine Wind:** Looping 5-second pink-noise buffer (Paul Kellet's 7-pole approximation) shaped by an LFO-swept bandpass filter (`360 Hz`, `Q: 2.6`).
-- **Distant Hearth:** Lowpass rumble (`135 Hz`) blended with a sparse procedural ember-crackle impulse buffer (`2200 Hz` bandpass).
-- **Celesta Chimes:** Additive-synthesis bell tones (fundamental + `2.76×` and `4.02×` partials) tuned to a D-Lydian pentatonic scale through a synthetic stereo `ConvolverNode` reverb tail.
+- **Instrumental Background:** Real recording of _Silent Night_ (Kevin MacLeod, _Incompetech_, CC BY 3.0 via Wikimedia Commons) with smooth `900ms` fade-in and `500ms` fade-out at a comfortable listening level (`0.36`).
+- **Interactive Celesta Chimes:** Pure, zero-static Web Audio sine harmonics (fundamental + gentle octave partial) tuned to a D-Lydian pentatonic scale for candle lighting, snow-globe shakes, and wax-seal stamps.
 
 ---
 

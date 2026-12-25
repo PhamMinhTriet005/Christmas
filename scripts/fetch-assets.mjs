@@ -96,6 +96,11 @@ const ASSETS = [
     output: 'ornaments/cul-de-lampe.svg',
     title: 'File:CulDeLampe_Fleuron.svg',
   },
+  {
+    output: 'audio/silent-night.mp3',
+    title: 'File:Silent_Night_(Kevin_MacLeod)_(ISRC_USUAN1100075).oga',
+    audioDerivative: 'audio/mpeg',
+  },
 ];
 
 function sleep(ms) {
@@ -135,7 +140,27 @@ async function fileExistsAndValid(filePath) {
   }
 }
 
-async function resolveDownloadUrl(title, width) {
+async function resolveDownloadUrl(title, width, audioDerivative) {
+  if (audioDerivative) {
+    const params = new URLSearchParams({
+      action: 'query',
+      titles: title,
+      prop: 'videoinfo',
+      viprop: 'derivatives',
+      format: 'json',
+    });
+    const apiUrl = `https://commons.wikimedia.org/w/api.php?${params.toString()}`;
+    const response = await fetchWithRetry(apiUrl);
+    const payload = await response.json();
+    const pages = Object.values(payload?.query?.pages ?? {});
+    const derivatives = pages[0]?.videoinfo?.[0]?.derivatives ?? [];
+    const match = derivatives.find((item) => item?.type === audioDerivative);
+    if (!match?.src) {
+      throw new Error(`No ${audioDerivative} derivative returned for ${title}`);
+    }
+    return match.src;
+  }
+
   const params = new URLSearchParams({
     action: 'query',
     titles: title,
@@ -181,7 +206,7 @@ async function main() {
     }
 
     try {
-      const downloadUrl = await resolveDownloadUrl(asset.title, asset.width);
+      const downloadUrl = await resolveDownloadUrl(asset.title, asset.width, asset.audioDerivative);
       await sleep(REQUEST_DELAY_MS);
       const fileResponse = await fetchWithRetry(downloadUrl);
       const buffer = Buffer.from(await fileResponse.arrayBuffer());
