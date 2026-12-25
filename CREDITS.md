@@ -20,6 +20,7 @@ Every photographic, illustrative, photomicrographic, and ornamental asset used i
 | `public/assets/images/christmas-bells.jpg`     | Brass Bells & Ceramic Reindeer, Leeds         | Joanna Kosinska (via Unsplash)               | 2016                | CC0           | [File:Christmas (Unsplash).jpg](<https://commons.wikimedia.org/wiki/File:Christmas_(Unsplash).jpg>)                                             |
 | `public/assets/ornaments/aldus-leaf.svg`       | Aldus Leaf (_Hedera_ Fleuron)                 | Classical Typographic Ornament               | 16th c.             | Public Domain | [File:Aldus leaf.svg](https://commons.wikimedia.org/wiki/File:Aldus_leaf.svg)                                                                   |
 | `public/assets/ornaments/cul-de-lampe.svg`     | Book Tailpiece (_Cul-de-lampe_ Fleuron)       | Classical Typographic Ornament               | Public Domain / CC0 | CC0           | [File:CulDeLampe Fleuron.svg](https://commons.wikimedia.org/wiki/File:CulDeLampe_Fleuron.svg)                                                   |
+| `public/favicon.svg`                           | _Santa hat_ (Browser Favicon)                 | Theresa Knott (via OpenClipArt)              | 2006                | Public Domain | [File:Santa hat.svg](https://commons.wikimedia.org/wiki/File:Santa_hat.svg)                                                                     |
 
 ## Literary Text Attribution
 
