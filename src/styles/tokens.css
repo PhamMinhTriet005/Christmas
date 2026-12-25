@@ -1,0 +1,57 @@
+/**
+ * Color, typography, spacing, and motion tokens for NOËL — An Illustrated Winter Almanac.
+ * Palette: Alpine Nocturne & Antique Parchment (zero pure RGB red/green, zero neon clichés).
+ */
+
+:root {
+  /* Nocturnal exterior surfaces */
+  --spruce-deep: #0c1a16;
+  --spruce-mid: #142822;
+  --spruce-surface: #1a312a;
+  --spruce-line: rgba(198, 164, 104, 0.22);
+
+  /* Warm candlelit interior surfaces */
+  --parchment: #f5f0e6;
+  --vellum: #faf7f0;
+  --parchment-deep: #ebe3d3;
+  --parchment-rule: #d5cab6;
+
+  /* Ink & foreground hierarchy */
+  --frost-ivory: #f2ece1;
+  --frost-mist: #a9b8b2;
+  --ink-dark: #1e2421;
+  --ink-muted: #525b55;
+
+  /* Heritage accents */
+  --brass: #c6a468;
+  --brass-soft: #dfc79a;
+  --brass-dark: #8e713e;
+  --brass-hairline: rgba(198, 164, 104, 0.3);
+  --oxblood: #7a1f24;
+  --oxblood-hover: #962930;
+  --oxblood-deep: #531317;
+
+  /* Candlelight & interactive warmth */
+  --candle-amber: #e9b86c;
+  --candle-core: #fff4d6;
+  --hearth-warmth: 0;
+
+  /* Scroll progress (0 -> 1) */
+  --scroll-progress: 0;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Baskerville', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Spacing rhythm */
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3.25rem);
+  --section-pad: clamp(4.75rem, 9vw, 8.5rem);
+  --masthead-h: 4rem;
+
+  /* Easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-quiet: cubic-bezier(0.37, 0, 0.63, 1);
+}

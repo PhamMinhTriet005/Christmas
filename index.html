@@ -4,11 +4,533 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NOËL — An Illustrated Winter Almanac</title>
+    <meta
+      name="description"
+      content="An editorial winter almanac celebrating snowfall, classic St. Nicholas engravings, Wilson Bentley's 1902 snow crystals, 1885 winter botanicals, candlelit warmth, and North Pole dispatches."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <main>
-      <h1>NOËL — An Illustrated Winter Almanac</h1>
+    <a class="skip-link" href="#main-content">Skip to Almanac</a>
+
+    <!-- Fixed 3-layer Canvas snowfall & stardust engine -->
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle print paper grain overlay -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Minimalist fixed masthead -->
+    <header class="masthead" role="banner">
+      <div class="masthead__inner">
+        <a href="#overture" class="masthead__brand" aria-label="NOËL Almanac home">
+          <span class="masthead__star" aria-hidden="true">✦</span>
+          <span>Noël</span>
+        </a>
+
+        <div class="masthead__countdown" id="almanac-countdown" aria-live="polite">
+          Winter Solstice · Dec 25
+        </div>
+
+        <div class="masthead__controls">
+          <button
+            type="button"
+            class="masthead__toggle"
+            id="snow-toggle"
+            aria-pressed="true"
+            aria-label="Cycle snowfall intensity"
+          >
+            <span class="masthead__dot" aria-hidden="true"></span>
+            <span id="snow-toggle-label">Snow · Gentle</span>
+          </button>
+          <button
+            type="button"
+            class="masthead__toggle"
+            id="sound-toggle"
+            aria-pressed="false"
+            aria-label="Toggle winter ambient soundscape"
+          >
+            <span class="masthead__dot" aria-hidden="true"></span>
+            <span id="sound-toggle-label">Sound · Off</span>
+          </button>
+        </div>
+      </div>
+      <div class="masthead__progress" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content">
+      <!-- ACT I: NOCTURNAL OVERTURE -->
+      <section class="act-overture" id="overture" aria-labelledby="hero-title">
+        <div class="overture__backdrop" id="hero-backdrop" aria-hidden="true">
+          <img
+            src="./assets/images/hero-hallstatt.jpg"
+            alt=""
+            width="1920"
+            height="1280"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="overture__veil" aria-hidden="true"></div>
+
+        <div class="overture__content">
+          <div class="overture__arch">
+            <p class="eyebrow">Issue No. XII · Winter Solstice Edition</p>
+            <h1 class="overture__title" id="hero-title">
+              <span class="overture__title-italic">A Quiet Midnight</span>
+              <span>Noël</span>
+            </h1>
+            <img
+              src="./assets/ornaments/cul-de-lampe.svg"
+              alt=""
+              width="120"
+              height="57"
+              class="overture__fleuron ornament-brass"
+              aria-hidden="true"
+            />
+            <p class="overture__subtitle">
+              An illustrated winter almanac of falling snow, old Father Christmas, frost-etched
+              glass, beeswax candlelight, and letters sealed against the cold.
+            </p>
+            <div class="overture__telemetry mono-meta">
+              <span>66°33′N · Rovaniemi</span>
+              <span aria-hidden="true">·</span>
+              <span>First Snow Archive</span>
+            </div>
+            <div class="overture__actions">
+              <a href="#folklore" class="btn-almanac">Open the Almanac</a>
+              <a href="#dispatch" class="btn-almanac btn-almanac--oxblood">Seal a Postcard</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="overture__village" id="alpine-village-mount" aria-hidden="true"></div>
+      </section>
+
+      <!-- ACT II: THE LEGEND OF ST. NICHOLAS & SANTA CLAUS -->
+      <section class="act-folklore" id="folklore" aria-labelledby="folklore-heading">
+        <div class="container">
+          <header class="chapter-header">
+            <p class="eyebrow eyebrow--dark">Chapter I · Heritage &amp; Engraving</p>
+            <h2 class="section-heading" id="folklore-heading">
+              Of St. Nicholas &amp; <em>Father Christmas</em>
+            </h2>
+            <p class="lead-copy">
+              Long before department-store windows or electric strings, winter's gentlest visitor
+              lived in woodblock ink, hearthside almanacs, and watercolor postcards dusted with
+              snow.
+            </p>
+          </header>
+
+          <div class="folio-spread">
+            <figure class="reveal-curtain" data-parallax="-22">
+              <div class="plate-frame">
+                <div class="plate-frame__inner">
+                  <img
+                    src="./assets/images/santa-nast-1881.jpg"
+                    alt="Merry Old Santa Claus, wood engraving by Thomas Nast, Harper's Weekly, January 1, 1881"
+                    width="1000"
+                    height="1421"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption class="plate-caption">
+                <span class="plate-caption__title">Merry Old Santa Claus</span>
+                <span class="mono-meta">Plate I · T. Nast, 1881</span>
+              </figcaption>
+            </figure>
+
+            <div class="folio-narrative">
+              <p class="eyebrow eyebrow--dark">Harper's Weekly · Jan 1, 1881</p>
+              <h3>Drawn by candlelight in pipe smoke and cedarwood</h3>
+              <p class="body-copy drop-cap">
+                When Thomas Nast inked this celebrated engraving in 1881, he gathered centuries of
+                Dutch Sinterklaas lore, Alpine winter generosity, and Clement Clarke Moore's hearth
+                verse into a single joyful figure—crowned with holly, carrying wooden soldiers, a
+                doll, a pocket watch, and a long clay pipe.
+              </p>
+              <p class="body-copy">
+                Across the Baltic, Swedish illustrator Jenny Nyström gave Scandinavia its own
+                beloved companion: the red-capped <em>Jultomte</em>, arriving beside the snowy Yule
+                goat outside frosted timber panes warmed by family lamps.
+              </p>
+
+              <figure class="folio-subplate reveal-curtain" data-parallax="18">
+                <div class="plate-frame">
+                  <div class="plate-frame__inner">
+                    <img
+                      src="./assets/images/jultomte-god-jul.jpg"
+                      alt="God Jul! Scandinavian Christmas postcard by Jenny Nyström showing Jultomte with a Yule goat outside a glowing cottage window"
+                      width="794"
+                      height="520"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+                <figcaption class="plate-caption">
+                  <span class="plate-caption__title">God Jul! — The Jultomte &amp; Yule Goat</span>
+                  <span class="mono-meta">Plate II · J. Nyström</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="brass-divider brass-divider--dark" aria-hidden="true">✦</div>
+
+          <div class="folio-spread folio-spread--reversed">
+            <div class="folio-narrative">
+              <p class="eyebrow eyebrow--dark">Troy Sentinel · December 23, 1823</p>
+              <blockquote class="verse-block">
+                <p class="drop-cap">
+                  ’Twas the night before Christmas, when all through the house<br />
+                  Not a creature was stirring, not even a mouse;<br />
+                  The stockings were hung by the chimney with care,<br />
+                  In hopes that St. Nicholas soon would be there.
+                </p>
+                <p>
+                  The moon on the breast of the new-fallen snow<br />
+                  Gave the lustre of mid-day to objects below,<br />
+                  When, what to my wondering eyes should appear,<br />
+                  But a miniature sleigh, and eight tiny reindeer.
+                </p>
+                <cite class="verse-block__cite mono-meta">
+                  — Clement Clarke Moore, 1823 (Public Domain)
+                </cite>
+              </blockquote>
+            </div>
+
+            <figure class="reveal-curtain" data-parallax="-16">
+              <div class="plate-frame">
+                <div class="plate-frame__inner">
+                  <img
+                    src="./assets/images/night-before-1915.jpg"
+                    alt="Arthur Rackham's 1915 color plate illustrating Santa Claus filling a stocking beside toys"
+                    width="1100"
+                    height="1434"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption class="plate-caption">
+                <span class="plate-caption__title">The Night Before Christmas</span>
+                <span class="mono-meta">Plate III · A. Rackham, 1915</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT III: MIDNIGHT SLEIGH INTERLUDE -->
+      <section class="act-sleigh" id="sleigh" aria-labelledby="sleigh-heading">
+        <div class="sleigh__forest" aria-hidden="true">
+          <img
+            src="./assets/images/forest-nocturne.jpg"
+            alt=""
+            width="1600"
+            height="1067"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="sleigh__veil" aria-hidden="true"></div>
+        <div class="sleigh__sky" id="sleigh-sky-mount" aria-hidden="true"></div>
+
+        <div class="sleigh__caption">
+          <p class="eyebrow">Interlude · Midnight Flight</p>
+          <h2 class="sleigh__quote" id="sleigh-heading">
+            “Happy Christmas to all, and to all a good-night.”
+          </h2>
+          <p class="sleigh__hint mono-meta">Scroll to trace the sleigh across the crescent moon</p>
+        </div>
+      </section>
+
+      <!-- ACT IV-A: WILSON BENTLEY SNOW CRYSTAL CABINET -->
+      <section class="act-specimens" id="specimens" aria-labelledby="specimens-heading">
+        <div class="container">
+          <div class="cabinet">
+            <div class="cabinet__stage" id="specimen-stage">
+              <img
+                id="specimen-image"
+                class="cabinet__image cabinet__image--screen"
+                src="./assets/images/bentley-78.jpg"
+                alt="Photomicrograph of snow crystal with broad branches No. 78 from the Wilson A. Bentley Collection"
+                width="1000"
+                height="914"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="cabinet__details">
+              <p class="eyebrow">Chapter II · Natural Philosophy</p>
+              <h2 class="section-heading" id="specimens-heading">
+                The Snow Crystal <em>Cabinet</em>
+              </h2>
+              <p class="body-copy" id="specimen-note">
+                Between 1885 and 1931, Vermont farmer Wilson A. Bentley caught single falling
+                snowflakes on black velvet and photographed over 5,000 hexagonal crystals through a
+                bellows camera fitted to a microscope—proving that winter writes each storm once.
+              </p>
+
+              <div class="cabinet__meta-row mono-meta">
+                <span id="specimen-plate">Specimen I · No. 78</span>
+                <span id="specimen-date">Jericho, VT · c. 1902</span>
+                <span id="specimen-habit">Broad Hexagonal Plate</span>
+              </div>
+
+              <div
+                class="cabinet__tabs"
+                role="tablist"
+                aria-label="Select Wilson Bentley snow crystal plate"
+                id="specimen-tabs"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT IV-B: 1885 WINTER BOTANICAL HERBARIUM -->
+      <section class="act-herbarium" id="herbarium" aria-labelledby="herbarium-heading">
+        <div class="container">
+          <header class="chapter-header">
+            <p class="eyebrow eyebrow--dark">Chapter III · Flora von Deutschland, 1885</p>
+            <h2 class="section-heading" id="herbarium-heading">
+              Evergreens of the <em>Long Night</em>
+            </h2>
+            <p class="lead-copy">
+              Otto Wilhelm Thomé's botanical plates preserve the three boughs brought indoors when
+              the frost holds the garden still.
+            </p>
+          </header>
+
+          <div class="herbarium-grid">
+            <article class="botanical-card reveal-curtain">
+              <div class="botanical-card__plate">
+                <img
+                  src="./assets/images/botanical-holly.jpg"
+                  alt="Ilex aquifolium (Holly), botanical plate by Otto Wilhelm Thomé, 1885"
+                  width="1000"
+                  height="1679"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="mono-meta eyebrow--dark">Plate IV · Aquifoliaceae</span>
+              <h3 class="botanical-card__latin">Ilex aquifolium</h3>
+              <p class="botanical-card__note">
+                Glossy holly leaves held their green beneath December snows, woven into doorway
+                garlands as an old promise that spring would return to the orchard.
+              </p>
+            </article>
+
+            <article class="botanical-card reveal-curtain">
+              <div class="botanical-card__plate">
+                <img
+                  src="./assets/images/botanical-mistletoe.jpg"
+                  alt="Viscum album (Mistletoe), botanical plate by Otto Wilhelm Thomé, 1885"
+                  width="1000"
+                  height="1534"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="mono-meta eyebrow--dark">Plate V · Loranthaceae</span>
+              <h3 class="botanical-card__latin">Viscum album</h3>
+              <p class="botanical-card__note">
+                Rooted high in bare winter apple branches, white-berried mistletoe was gathered at
+                solstice as a truce beneath the rafters—hung over thresholds to welcome peace.
+              </p>
+            </article>
+
+            <article class="botanical-card reveal-curtain">
+              <div class="botanical-card__plate">
+                <img
+                  src="./assets/images/botanical-spruce.jpg"
+                  alt="Picea abies (Norway Spruce), botanical plate by Otto Wilhelm Thomé, 1885"
+                  width="1000"
+                  height="1609"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="mono-meta eyebrow--dark">Plate VI · Abietineae</span>
+              <h3 class="botanical-card__latin">Picea abies</h3>
+              <p class="botanical-card__note">
+                Resinous Norway spruce fills a quiet room with pine needle, cold bark, and melted
+                beeswax—the unmistakable scent of December evenings by the hearth.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT V: CANDLELIT HEARTH & ALPINE SNOW GLOBE -->
+      <section class="act-hearth" id="hearth" aria-labelledby="hearth-heading">
+        <div class="container">
+          <header class="chapter-header">
+            <p class="eyebrow">Chapter IV · Evening Rituals</p>
+            <h2 class="section-heading" id="hearth-heading">
+              Kindle the Hearth &amp; <em>Stir the Snow</em>
+            </h2>
+            <p class="lead-copy" style="color: var(--frost-mist)">
+              Light each beeswax taper to warm the chamber, or turn the alpine glass globe to watch
+              its quiet storm settle on the eaves.
+            </p>
+          </header>
+
+          <div class="hearth-grid">
+            <div class="hearth-panel" id="candle-hearth-mount"></div>
+            <div class="hearth-panel" id="snow-globe-mount"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT VI: THE WINTER TABLE & NORTH POLE DISPATCH -->
+      <section class="act-dispatch" id="dispatch" aria-labelledby="dispatch-heading">
+        <div class="container">
+          <header class="chapter-header">
+            <p class="eyebrow eyebrow--dark">Chapter V · Keepsakes &amp; Correspondence</p>
+            <h2 class="section-heading" id="dispatch-heading">
+              From the Hearth to <em>North Pole Post</em>
+            </h2>
+          </header>
+
+          <div class="triptych">
+            <figure class="triptych__item reveal-curtain">
+              <div class="plate-frame">
+                <div class="plate-frame__inner">
+                  <img
+                    class="triptych__photo"
+                    src="./assets/images/hearth-wreath.jpg"
+                    alt="Evergreen holly wreath hanging beneath a weathered brick archway lined with warm winter lights in Beaulieu"
+                    width="1400"
+                    height="932"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption class="plate-caption">
+                <span class="plate-caption__title">The Threshold Wreath</span>
+                <span class="mono-meta">Beaulieu · CC0</span>
+              </figcaption>
+            </figure>
+
+            <figure class="triptych__item reveal-curtain">
+              <div class="plate-frame">
+                <div class="plate-frame__inner">
+                  <img
+                    class="triptych__photo"
+                    src="./assets/images/christmas-bells.jpg"
+                    alt="Deep spruce pine bough adorned with aged brass jingle bells and ceramic reindeer ornament"
+                    width="1400"
+                    height="935"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption class="plate-caption">
+                <span class="plate-caption__title">Brass Bells &amp; Spruce</span>
+                <span class="mono-meta">Leeds · CC0</span>
+              </figcaption>
+            </figure>
+
+            <figure class="triptych__item reveal-curtain">
+              <div class="plate-frame">
+                <div class="plate-frame__inner">
+                  <img
+                    class="triptych__photo"
+                    src="./assets/images/hero-hallstatt.jpg"
+                    alt="Snow-blanketed Alpine village of Hallstatt beside a still dark lake beneath misty winter mountains"
+                    width="1400"
+                    height="933"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <figcaption class="plate-caption">
+                <span class="plate-caption__title">Snow Over Hallstatt</span>
+                <span class="mono-meta">Salzkammergut · CC0</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div id="postcard-studio-mount"></div>
+        </div>
+      </section>
     </main>
+
+    <!-- ACT VII: SOLSTICE COLOPHON -->
+    <footer class="act-colophon" id="colophon">
+      <div class="container">
+        <img
+          src="./assets/ornaments/cul-de-lampe.svg"
+          alt=""
+          width="120"
+          height="57"
+          class="colophon__ornament ornament-brass"
+          aria-hidden="true"
+        />
+        <p class="eyebrow">Colophon · Winter Solstice</p>
+        <p class="colophon__title">Peace, Warmth &amp; Quiet Snow</p>
+        <p class="colophon__coords mono-meta">66°33′N · 25°50′E · December 25</p>
+
+        <details class="colophon__credits">
+          <summary class="mono-meta">Archival Provenance &amp; Asset Credits (+)</summary>
+          <ul class="credits-list" style="list-style: none">
+            <li>
+              <strong>Thomas Nast (1881)</strong> — <em>Merry Old Santa Claus</em>, Public Domain
+            </li>
+            <li><strong>Jenny Nyström (c. 1900)</strong> — <em>God Jul!</em>, Public Domain</li>
+            <li>
+              <strong>Arthur Rackham (1915)</strong> — <em>The Night Before Christmas</em>, Public
+              Domain
+            </li>
+            <li>
+              <strong>Wilson A. Bentley (1890–1902)</strong> — Snow crystal photomicrographs, Public
+              Domain (The Met &amp; <em>Monthly Weather Review</em>)
+            </li>
+            <li>
+              <strong>Otto Wilhelm Thomé (1885)</strong> — <em>Flora von Deutschland</em> plates,
+              Public Domain
+            </li>
+            <li>
+              <strong>Photography (CC0)</strong> — Daniela Castro (Hallstatt), Fineas Anton
+              (Evergreen Forest), Annie Spratt (Wreath), Joanna Kosinska (Bells &amp; Spruce)
+            </li>
+            <li>
+              <strong>Ornaments</strong> — Classical <em>Cul-de-lampe</em> &amp;
+              <em>Aldus leaf</em> fleurons via Wikimedia Commons (CC0 / Public Domain)
+            </li>
+            <li>
+              <strong>Verse</strong> — Clement Clarke Moore, <em>A Visit from St. Nicholas</em>
+              (1823), Public Domain
+            </li>
+          </ul>
+        </details>
+
+        <div class="colophon__return">
+          <button type="button" class="btn-almanac" id="return-top-btn">
+            ↑ Return to First Snow
+          </button>
+        </div>
+
+        <p class="colophon__footnote mono-meta">
+          Crafted with primary archival works, handcrafted SVG, HTML5 Canvas &amp; Web Audio.
+        </p>
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
