@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# AI agent artifacts (never commit to GitHub)
+.agent/
+.agents/
+.gemini/
+.claude/
+.cursor/
+.codex/
+implementation_plan.md
+walkthrough.md
+*.plan.md
