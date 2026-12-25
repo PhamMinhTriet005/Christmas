@@ -41,9 +41,12 @@
   white-space: nowrap;
 }
 
-.masthead__star {
-  color: var(--brass);
-  font-size: 0.75rem;
+.masthead__hat {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transform: translateY(-1px);
 }
 
 .masthead__countdown {
