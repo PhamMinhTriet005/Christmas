@@ -1,6 +1,6 @@
 const LYDIAN_SCALE_HZ = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66] as const;
 const TRACK_URL = './assets/audio/silent-night.mp3';
-const TARGET_VOLUME = 0.36;
+const TARGET_VOLUME = 0.85;
 const FADE_IN_MS = 900;
 const FADE_OUT_MS = 500;
 
@@ -75,8 +75,8 @@ export class WinterAudio {
       ];
 
     const partials: ReadonlyArray<readonly [number, number]> = [
-      [1, 0.075],
-      [2, 0.018],
+      [1, 0.11],
+      [2, 0.026],
     ];
 
     for (const [ratio, peakGain] of partials) {

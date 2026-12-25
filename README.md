@@ -26,7 +26,7 @@ The page alternates between **nocturnal snowy exterior chapters** (`#0C1A16` / `
 
 Muted by default and initialized strictly on user interaction (bundled locally in `public/assets/audio/silent-night.mp3`):
 
-- **Instrumental Background:** Real recording of _Silent Night_ (Kevin MacLeod, _Incompetech_, CC BY 3.0 via Wikimedia Commons) with smooth `900ms` fade-in and `500ms` fade-out at a comfortable listening level (`0.36`).
+- **Instrumental Background:** Real recording of _Silent Night_ (Kevin MacLeod, _Incompetech_, CC BY 3.0 via Wikimedia Commons) with smooth `900ms` fade-in and `500ms` fade-out at a comfortable listening level (`0.85`).
 - **Interactive Celesta Chimes:** Pure, zero-static Web Audio sine harmonics (fundamental + gentle octave partial) tuned to a D-Lydian pentatonic scale for candle lighting, snow-globe shakes, and wax-seal stamps.
 
 ---
