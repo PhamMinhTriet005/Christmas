@@ -14,7 +14,7 @@
   height: var(--masthead-h);
   display: flex;
   align-items: center;
-  background: rgba(12, 26, 22, 0.72);
+  background: rgba(12, 26, 22, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--spruce-line);
@@ -121,8 +121,8 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-top: calc(var(--masthead-h) + 2.5rem);
-  padding-bottom: clamp(12rem, 24vw, 18rem);
+  padding-top: calc(var(--masthead-h) + 1.5rem);
+  padding-bottom: clamp(10rem, 15vw, 13.5rem);
   background: var(--spruce-deep);
   overflow: hidden;
   isolation: isolate;
@@ -166,7 +166,7 @@
 
 .overture__arch {
   position: relative;
-  padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.6rem, 4.5vw, 3.6rem) clamp(2rem, 4vw, 2.9rem);
+  padding: clamp(1.9rem, 3.6vw, 2.8rem) clamp(1.6rem, 4.5vw, 3.4rem) clamp(1.6rem, 3vw, 2.3rem);
   border: 1px solid var(--brass-hairline);
   border-radius: 360px 360px 4px 4px;
   background: linear-gradient(180deg, rgba(12, 26, 22, 0.42) 0%, rgba(12, 26, 22, 0.12) 100%);
@@ -584,8 +584,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.9rem;
-  border-bottom: 1px solid var(--parchment-rule);
+  padding: 0.85rem;
+  border: 1px solid var(--parchment-rule);
+  background: var(--vellum);
+  box-shadow: 0 18px 40px -30px rgba(12, 26, 22, 0.28);
 }
 
 .botanical-card__plate img {

@@ -79,7 +79,7 @@ export function renderStampSvg(stamp: StampDefinition): string {
       <rect x="7" y="7" width="62" height="80" fill="${stamp.bgHex}" />
       <rect x="10" y="10" width="56" height="74" fill="none" stroke="#c6a468" stroke-width="0.7" stroke-opacity="0.72" />
       <g transform="translate(0, 4)">${stamp.motifSvg}</g>
-      <text x="38" y="80" text-anchor="middle" fill="#dfc79a" font-family="IBM Plex Mono, monospace" font-size="6.4" letter-spacing="1.4">N. POLE · ${stamp.denomination}</text>
+      <text x="38" y="80" text-anchor="middle" fill="#dfc79a" font-family="IBM Plex Mono, monospace" font-size="5.2" letter-spacing="0.85">N. POLE · ${stamp.denomination}</text>
     </svg>
   `;
 }
