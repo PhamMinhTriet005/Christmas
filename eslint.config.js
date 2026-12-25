@@ -37,6 +37,10 @@ export default tseslint.config(
           leadingUnderscore: 'allow',
         },
         {
+          selector: 'import',
+          format: ['camelCase', 'PascalCase'],
+        },
+        {
           selector: 'variable',
           format: ['camelCase', 'UPPER_CASE'],
           leadingUnderscore: 'allow',
